@@ -1,0 +1,167 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="oficio_observacion" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25a1c95c-f80b-4a2a-80db-f8603ce31ca5">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<parameter name="ID_OBSERVACION" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT o.numero_oficio,
+       o.fecha AS fecha_oficio,
+       o.etapa,
+       o.descripcion,
+       e.numero AS numero_expediente,
+       e.nombre_comercial,
+       e.fecha_limite,
+       CONCAT(s.nombres, ' ', s.apellidos) AS solicitante,
+       s.dni,
+       g.nombre AS giro,
+       CONCAT(es.via_tipo, ' ', es.via_nombre, ' ', es.numero,
+              IF(es.interior <> '', CONCAT(' Int. ', es.interior), '')) AS direccion,
+       CONCAT(r.nombres, ' ', r.apellidos) AS observador
+FROM observacion o
+JOIN expediente e       ON e.id_expediente = o.id_expediente
+JOIN usuario s          ON s.id_usuario = e.id_solicitante
+JOIN giro g             ON g.id_giro = e.id_giro
+JOIN establecimiento es ON es.id_establecimiento = e.id_establecimiento
+JOIN usuario r          ON r.id_usuario = o.id_usuario
+WHERE o.id_observacion = $P{ID_OBSERVACION}]]></query>
+	<field name="numero_oficio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="numero_oficio"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_oficio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="observacion"/>
+	</field>
+	<field name="fecha_oficio" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_oficio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="observacion"/>
+	</field>
+	<field name="etapa" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="etapa"/>
+		<property name="com.jaspersoft.studio.field.label" value="etapa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="observacion"/>
+	</field>
+	<field name="descripcion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="observacion"/>
+	</field>
+	<field name="numero_expediente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="numero"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_expediente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="expediente"/>
+	</field>
+	<field name="nombre_comercial" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_comercial"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_comercial"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="expediente"/>
+	</field>
+	<field name="fecha_limite" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_limite"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_limite"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="expediente"/>
+	</field>
+	<field name="solicitante" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="solicitante"/>
+		<property name="com.jaspersoft.studio.field.label" value="solicitante"/>
+	</field>
+	<field name="dni" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="dni"/>
+		<property name="com.jaspersoft.studio.field.label" value="dni"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="usuario"/>
+	</field>
+	<field name="giro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.label" value="giro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="giro"/>
+	</field>
+	<field name="direccion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.label" value="direccion"/>
+	</field>
+	<field name="observador" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="observador"/>
+		<property name="com.jaspersoft.studio.field.label" value="observador"/>
+	</field>
+	<background height="802" splitType="Stretch">
+		<element kind="rectangle" uuid="e6fe1835-c4cf-48ab-9b0b-93dc2b948bab" x="-10" y="0" width="569" height="801"/>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</background>
+	<title height="86" splitType="Stretch">
+		<element kind="staticText" uuid="f4dc8792-2bbe-4551-b4fb-84eb85b73726" x="-20" y="16" width="595" height="40" fontSize="14.0" hTextAlign="Center">
+			<text><![CDATA[MUNICIPALIDAD DISTRITAL DE
+INDEPENDENCIA]]></text>
+		</element>
+		<element kind="staticText" uuid="0af82683-fb7e-4f35-b7e5-d189bd375c68" x="-20" y="56" width="595" height="30" fontSize="12.0" hTextAlign="Center">
+			<text><![CDATA[OFICIO DE OBSERVACIONES]]></text>
+		</element>
+	</title>
+	<detail>
+		<band height="427" splitType="Stretch">
+			<element kind="textField" uuid="2110976a-82de-4bec-ac69-8db91e31151c" x="130" y="0" width="130" height="30" fontSize="13.0">
+				<expression><![CDATA[$F{numero_oficio}]]></expression>
+			</element>
+			<element kind="staticText" uuid="de0b047a-fa29-4050-b08f-3bbe8ba7666f" x="20" y="0" width="110" height="30" fontSize="13.0">
+				<text><![CDATA[Número de oficio:]]></text>
+			</element>
+			<element kind="textField" uuid="93ff36d5-3e55-42fc-b34f-ecc21dcadb16" x="130" y="30" width="130" height="30" fontSize="13.0" pattern="dd/MM/yyyy">
+				<expression><![CDATA[$F{fecha_oficio}]]></expression>
+			</element>
+			<element kind="staticText" uuid="2a6efab1-b524-4cd2-851a-dd1cb22f4f26" x="20" y="30" width="110" height="30" fontSize="13.0">
+				<text><![CDATA[Fecha de oficio:]]></text>
+			</element>
+			<element kind="textField" uuid="d342ccbb-7066-4781-a78c-44c63ba96040" x="180" y="80" width="330" height="30" fontSize="13.0">
+				<expression><![CDATA[$F{solicitante}]]></expression>
+			</element>
+			<element kind="staticText" uuid="526e9bc2-fa41-4b58-ba67-acb828b5c0e2" x="40" y="80" width="140" height="30" fontSize="13.0">
+				<text><![CDATA[Solicitante:]]></text>
+			</element>
+			<element kind="textField" uuid="e558decd-107c-4396-b40f-35a96cf63b0b" x="180" y="110" width="130" height="30" fontSize="13.0">
+				<expression><![CDATA[$F{dni}]]></expression>
+			</element>
+			<element kind="staticText" uuid="6abd10af-d9a3-4160-9100-de11eb8f75ca" x="40" y="110" width="140" height="30" fontSize="13.0">
+				<text><![CDATA[DNI:]]></text>
+			</element>
+			<element kind="textField" uuid="052b8b86-ccae-47c3-8a0c-c6d5576ba04a" x="180" y="140" width="330" height="30" fontSize="13.0">
+				<expression><![CDATA[$F{nombre_comercial}]]></expression>
+			</element>
+			<element kind="staticText" uuid="e9318b12-8052-4264-bb5a-10e2c62abb3a" x="40" y="140" width="140" height="30" fontSize="13.0">
+				<text><![CDATA[Nombre comercial:]]></text>
+			</element>
+			<element kind="textField" uuid="67c05203-53aa-4714-9c6a-c0b31b947171" x="180" y="170" width="140" height="30" fontSize="13.0">
+				<expression><![CDATA[$F{giro}]]></expression>
+			</element>
+			<element kind="staticText" uuid="038f5c38-8ef8-440e-8ec6-7047a62efdcf" x="40" y="170" width="140" height="30" fontSize="13.0">
+				<text><![CDATA[Giro:]]></text>
+			</element>
+			<element kind="textField" uuid="8f5156fd-320e-4751-b00e-f40556ad6316" x="180" y="200" width="330" height="30" fontSize="13.0">
+				<expression><![CDATA[$F{direccion}]]></expression>
+			</element>
+			<element kind="staticText" uuid="8141d95f-e580-4267-a867-6cb4c2cf2c05" x="40" y="200" width="140" height="30" fontSize="13.0">
+				<text><![CDATA[Dirección:]]></text>
+			</element>
+			<element kind="textField" uuid="34e0cbd2-89d0-443c-9d6e-60c6de81f323" x="180" y="230" width="100" height="30" fontSize="13.0">
+				<expression><![CDATA[$F{etapa}]]></expression>
+			</element>
+			<element kind="staticText" uuid="b7778433-e232-4e75-a3d6-ba90c0ccfca8" x="40" y="230" width="140" height="30" fontSize="13.0">
+				<text><![CDATA[Etapa:]]></text>
+			</element>
+			<element kind="textField" uuid="46fb2832-2233-4de1-a323-cffabdce3f6b" x="180" y="260" width="330" height="30" fontSize="13.0">
+				<expression><![CDATA[$F{descripcion}]]></expression>
+			</element>
+			<element kind="staticText" uuid="d8d13a28-9447-4089-b696-8c9a5c7bfe3c" x="40" y="260" width="140" height="30" fontSize="13.0">
+				<text><![CDATA[Descripcion:]]></text>
+			</element>
+			<element kind="textField" uuid="fdc89559-c909-40bc-b00e-13b494de36e1" x="180" y="290" width="120" height="30" fontSize="13.0" pattern="dd/MM/yyyy">
+				<expression><![CDATA[$F{fecha_limite}]]></expression>
+			</element>
+			<element kind="staticText" uuid="6564323a-d2fa-4cee-ba85-f0ad9968cb05" x="40" y="290" width="140" height="30" fontSize="13.0">
+				<text><![CDATA[Fecha límite:]]></text>
+			</element>
+			<element kind="textField" uuid="aeb1fc74-4d20-4920-b46e-12891acb03c5" x="270" y="380" width="100" height="30">
+				<expression><![CDATA[$F{observador}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c425d217-4085-4130-842e-b4491ee2760e" x="180" y="380" width="80" height="30" hTextAlign="Right">
+				<text><![CDATA[Observador:]]></text>
+			</element>
+			<element kind="line" uuid="d77067ec-9d7a-4832-838b-1b9a9dcda77a" x="180" y="380" width="190" height="1"/>
+		</band>
+	</detail>
+</jasperReport>
